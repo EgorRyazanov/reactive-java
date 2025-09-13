@@ -9,9 +9,11 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        runCase(10);
         runCase(5_000);
         runCase(50_000);
         runCase(250_000);
+        runCase(1_000_000);
     }
 
     private static void runCase(int loanCount) {
@@ -38,7 +40,7 @@ public class Main {
         System.out.printf("  Stream API: %8.3f ms%n", streamMs);
         System.out.printf("  Loop  : %8.3f ms%n", loopMs);
 
-        if (loopStats.equals(streamStats)) {
+        if (!loopStats.equals(streamStats)) {
             System.out.println("LoopStats Equals Stream Stats: false");
         }
 
