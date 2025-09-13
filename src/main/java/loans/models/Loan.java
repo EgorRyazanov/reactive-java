@@ -1,14 +1,17 @@
 package loans.models;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Loan {
     private final long id;
-    private final double amount;
-    private final double rate;
+    private final BigDecimal amount;
+    private final BigDecimal rate;
     private final String loanNumber;
     private final LocalDate startDate;
     private final LocalDate endDate;
@@ -16,9 +19,15 @@ public class Loan {
     private final Borrower borrower;
     private final List<PaymentInfo> paymentSchedule;
 
-    public Loan(long id, double amount, double rate, String loanNumber,
-                LocalDate startDate, LocalDate endDate, LoanStatus status,
-                Borrower borrower, List<PaymentInfo> paymentSchedule) {
+    public Loan(long id,
+                BigDecimal amount,
+                BigDecimal rate,
+                String loanNumber,
+                LocalDate startDate,
+                LocalDate endDate,
+                LoanStatus status,
+                Borrower borrower,
+                List<PaymentInfo> paymentSchedule) {
         this.id = id;
         this.amount = amount;
         this.rate = rate;
@@ -31,8 +40,8 @@ public class Loan {
     }
 
     public long getId() { return id; }
-    public double getAmount() { return amount; }
-    public double getRate() { return rate; }
+    public BigDecimal getAmount() { return amount; }
+    public BigDecimal getRate() { return rate; }
     public String getLoanNumber() { return loanNumber; }
     public LocalDate getStartDate() { return startDate; }
     public LocalDate getEndDate() { return endDate; }
@@ -44,24 +53,44 @@ public class Loan {
         return Period.between(startDate, endDate);
     }
 
-    public double getTotalToRepay() {
-        return amount + (amount * rate * getLoanTerm().getMonths() / 12 / 100);
+    public BigDecimal getTotalToRepay() {
+        int termMonths = getLoanTerm().getYears() * 12 + getLoanTerm().getMonths();
+        if (termMonths <= 0) {
+            return amount;
+        }
+        BigDecimal interest = amount
+                .multiply(rate)
+                .multiply(BigDecimal.valueOf(termMonths))
+                .divide(BigDecimal.valueOf(12 * 100), 2, RoundingMode.HALF_UP);
+        return amount.add(interest);
     }
 
-    public double getPaidAmount() {
+    public BigDecimal getPaidAmount() {
         return paymentSchedule.stream()
                 .filter(PaymentInfo::isPaid)
-                .mapToDouble(PaymentInfo::amount)
-                .sum();
+                .map(PaymentInfo::amount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    public double getRemainingAmount() {
-        return getTotalToRepay() - getPaidAmount();
+    public BigDecimal getRemainingAmount() {
+        return getTotalToRepay().subtract(getPaidAmount());
     }
 
     @Override
     public String toString() {
-        return String.format("{id -%s, amount: %.2f, status: %s, Borrower: %s}",
-                loanNumber, amount, status, borrower.fullName());
+        return String.format("{id - %s, amount: %s, status: %s, Borrower: %s}",
+                loanNumber, amount.toPlainString(), status, borrower.fullName());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Loan loan)) return false;
+        return id == loan.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }

@@ -6,5 +6,4 @@ public enum LoanStatus {
     REJECTED,
     ACTIVE,
     PAID_OFF,
-    DEFAULT,
 }

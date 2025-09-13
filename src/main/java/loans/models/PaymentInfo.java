@@ -1,9 +1,10 @@
 package loans.models;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public record PaymentInfo(
-        LocalDateTime dueDate,
-        double amount,
+        LocalDate dueDate,
+        BigDecimal amount,
         boolean isPaid
 ) {}
