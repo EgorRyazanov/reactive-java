@@ -14,40 +14,52 @@ import java.util.stream.Collectors;
 public class StatisticLoanManager {
 
     public static LoanStatistics calculateStaticticByStreamAPI(List<Loan> loans) {
-        Map<LoanStatus, Long> loansByStatus = loans.stream()
-                .collect(Collectors.groupingBy(
-                        Loan::getStatus,
-                        Collectors.counting()
-                ));
+        record StatusAggregator(Map<LoanStatus, Long> counts, Map<LoanStatus, BigDecimal> sums) {}
+        record TermAggregator(Map<Term,       Long> counts, Map<Term,       BigDecimal> sums) {}
 
-        Map<LoanStatus, BigDecimal> amountByStatus = loans.stream()
-                .collect(Collectors.groupingBy(
-                        Loan::getStatus,
-                        Collectors.reducing(BigDecimal.ZERO, Loan::getAmount, BigDecimal::add)
-                ));
-
-        Map<Term, Long> loansByTerm = loans.stream()
-                .collect(Collectors.groupingBy(
-                        loan -> categorizeLoanTerm(loan.getLoanTerm()),
-                        Collectors.counting()
-                ));
-
-        Map<Term, BigDecimal> amountByTerm = loans.stream()
-                .collect(Collectors.groupingBy(
-                        loan -> categorizeLoanTerm(loan.getLoanTerm()),
-                        Collectors.reducing(BigDecimal.ZERO, Loan::getAmount, BigDecimal::add)
-                ));
-
-        return new LoanStatistics(loansByStatus, amountByStatus, loansByTerm, amountByTerm);
+        return loans.stream().collect(
+                Collectors.teeing(
+                        Collectors.teeing(
+                                Collectors.groupingBy(
+                                        Loan::getStatus,
+                                        () -> new EnumMap<>(LoanStatus.class),
+                                        Collectors.counting()
+                                ),
+                                Collectors.groupingBy(
+                                        Loan::getStatus,
+                                        () -> new EnumMap<>(LoanStatus.class),
+                                        Collectors.reducing(BigDecimal.ZERO, Loan::getAmount, BigDecimal::add)
+                                ),
+                                StatusAggregator::new
+                        ),
+                        Collectors.teeing(
+                                Collectors.groupingBy(
+                                        loan -> categorizeLoanTerm(loan.getLoanTerm()),
+                                        () -> new EnumMap<>(Term.class),
+                                        Collectors.counting()
+                                ),
+                                Collectors.groupingBy(
+                                        loan -> categorizeLoanTerm(loan.getLoanTerm()),
+                                        () -> new EnumMap<>(Term.class),
+                                        Collectors.reducing(BigDecimal.ZERO, Loan::getAmount, BigDecimal::add)
+                                ),
+                                TermAggregator::new
+                        ),
+                        (statusAggregator, termAggregator) -> new LoanStatistics(
+                                statusAggregator.counts(), statusAggregator.sums(),
+                                termAggregator.counts(), termAggregator.sums()
+                        )
+                )
+        );
     }
 
     public static LoanStatistics calculateStaticticByCustomCollectors(List<Loan> loans) {
         Collector<Loan, ?, LoanStatistics> loanStatisticsCollector = Collector.of(
                 () -> new Object() {
-                    Map<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
-                    Map<LoanStatus, BigDecimal> amountByStatus = new EnumMap<>(LoanStatus.class);
-                    Map<Term, Long> loansByTerm = new EnumMap<>(Term.class);
-                    Map<Term, BigDecimal> amountByTerm = new EnumMap<>(Term.class);
+                    final Map<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
+                    final Map<LoanStatus, BigDecimal> amountByStatus = new EnumMap<>(LoanStatus.class);
+                    final Map<Term, Long> loansByTerm = new EnumMap<>(Term.class);
+                    final Map<Term, BigDecimal> amountByTerm = new EnumMap<>(Term.class);
                 },
                 (acc, loan) -> {
                     LoanStatus status = loan.getStatus();
