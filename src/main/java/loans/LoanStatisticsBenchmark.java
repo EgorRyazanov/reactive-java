@@ -32,21 +32,42 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics streamApi(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans);
+        bh.consume(result);
+        return result;
+    }
+
+    @Benchmark
+    public LoanStatistics parallelStreamApi(Blackhole bh) {
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByParallelStreamAPI(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics loop(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans);
+        bh.consume(result);
+        return result;
+    }
+
+    @Benchmark
+    public LoanStatistics parallelCollectorsAndCustomSpliterator(Blackhole bh) {
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomParallelCollectorsAndCustomSpliterator(loans, delayMs);
+        bh.consume(result);
+        return result;
+    }
+
+    @Benchmark
+    public LoanStatistics parallelCustomParallelCollectors(Blackhole bh) {
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomParallelCollectors(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics customCollector(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans);
         bh.consume(result);
         return result;
     }
