@@ -1,0 +1,1030 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 0.008354653480234,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.008271722257602952,
+                "50.0" : 0.008354653480234,
+                "90.0" : 0.008437584702865049,
+                "95.0" : 0.008437584702865049,
+                "99.0" : 0.008437584702865049,
+                "99.9" : 0.008437584702865049,
+                "99.99" : 0.008437584702865049,
+                "99.999" : 0.008437584702865049,
+                "99.9999" : 0.008437584702865049,
+                "100.0" : 0.008437584702865049
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.008437584702865049,
+                    0.008271722257602952
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.23091684403203683,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.22961864302112028,
+                "50.0" : 0.23091684403203683,
+                "90.0" : 0.23221504504295334,
+                "95.0" : 0.23221504504295334,
+                "99.0" : 0.23221504504295334,
+                "99.9" : 0.23221504504295334,
+                "99.99" : 0.23221504504295334,
+                "99.999" : 0.23221504504295334,
+                "99.9999" : 0.23221504504295334,
+                "100.0" : 0.23221504504295334
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.23221504504295334,
+                    0.22961864302112028
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 0.3688031673892709,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.3666980678152493,
+                "50.0" : 0.3688031673892709,
+                "90.0" : 0.37090826696329254,
+                "95.0" : 0.37090826696329254,
+                "99.0" : 0.37090826696329254,
+                "99.9" : 0.37090826696329254,
+                "99.99" : 0.37090826696329254,
+                "99.999" : 0.37090826696329254,
+                "99.9999" : 0.37090826696329254,
+                "100.0" : 0.37090826696329254
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.37090826696329254,
+                    0.3666980678152493
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 1.1326752384961682,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.1293267539503387,
+                "50.0" : 1.1326752384961682,
+                "90.0" : 1.1360237230419978,
+                "95.0" : 1.1360237230419978,
+                "99.0" : 1.1360237230419978,
+                "99.9" : 1.1360237230419978,
+                "99.99" : 1.1360237230419978,
+                "99.999" : 1.1360237230419978,
+                "99.9999" : 1.1360237230419978,
+                "100.0" : 1.1360237230419978
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    1.1360237230419978,
+                    1.1293267539503387
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 67.87761363333334,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 67.86729153333333,
+                "50.0" : 67.87761363333334,
+                "90.0" : 67.88793573333334,
+                "95.0" : 67.88793573333334,
+                "99.0" : 67.88793573333334,
+                "99.9" : 67.88793573333334,
+                "99.99" : 67.88793573333334,
+                "99.999" : 67.88793573333334,
+                "99.9999" : 67.88793573333334,
+                "100.0" : 67.88793573333334
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    67.88793573333334,
+                    67.86729153333333
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.customCollector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 167.29489808333335,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 167.22372016666668,
+                "50.0" : 167.29489808333335,
+                "90.0" : 167.366076,
+                "95.0" : 167.366076,
+                "99.0" : 167.366076,
+                "99.9" : 167.366076,
+                "99.99" : 167.366076,
+                "99.999" : 167.366076,
+                "99.9999" : 167.366076,
+                "100.0" : 167.366076
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    167.366076,
+                    167.22372016666668
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 5.781166560219759E-4,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.677930811904481E-4,
+                "50.0" : 5.781166560219759E-4,
+                "90.0" : 5.884402308535037E-4,
+                "95.0" : 5.884402308535037E-4,
+                "99.0" : 5.884402308535037E-4,
+                "99.9" : 5.884402308535037E-4,
+                "99.99" : 5.884402308535037E-4,
+                "99.999" : 5.884402308535037E-4,
+                "99.9999" : 5.884402308535037E-4,
+                "100.0" : 5.884402308535037E-4
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    5.884402308535037E-4,
+                    5.677930811904481E-4
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.056118327486843554,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.05599063253652802,
+                "50.0" : 0.056118327486843554,
+                "90.0" : 0.056246022437159086,
+                "95.0" : 0.056246022437159086,
+                "99.0" : 0.056246022437159086,
+                "99.9" : 0.056246022437159086,
+                "99.99" : 0.056246022437159086,
+                "99.999" : 0.056246022437159086,
+                "99.9999" : 0.056246022437159086,
+                "100.0" : 0.056246022437159086
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.056246022437159086,
+                    0.05599063253652802
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 0.14869098886428112,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.14799292620526472,
+                "50.0" : 0.14869098886428112,
+                "90.0" : 0.14938905152329748,
+                "95.0" : 0.14938905152329748,
+                "99.0" : 0.14938905152329748,
+                "99.9" : 0.14938905152329748,
+                "99.99" : 0.14938905152329748,
+                "99.999" : 0.14938905152329748,
+                "99.9999" : 0.14938905152329748,
+                "100.0" : 0.14938905152329748
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.14799292620526472,
+                    0.14938905152329748
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 21.32051709574468,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 21.31516010638298,
+                "50.0" : 21.32051709574468,
+                "90.0" : 21.32587408510638,
+                "95.0" : 21.32587408510638,
+                "99.0" : 21.32587408510638,
+                "99.9" : 21.32587408510638,
+                "99.99" : 21.32587408510638,
+                "99.999" : 21.32587408510638,
+                "99.9999" : 21.32587408510638,
+                "100.0" : 21.32587408510638
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    21.31516010638298,
+                    21.32587408510638
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 2130.211981,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2129.73798,
+                "50.0" : 2130.211981,
+                "90.0" : 2130.685982,
+                "95.0" : 2130.685982,
+                "99.0" : 2130.685982,
+                "99.9" : 2130.685982,
+                "99.99" : 2130.685982,
+                "99.999" : 2130.685982,
+                "99.9999" : 2130.685982,
+                "100.0" : 2130.685982
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    2129.73798,
+                    2130.685982
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.loop",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 5323.195855,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5320.548929,
+                "50.0" : 5323.195855,
+                "90.0" : 5325.842781,
+                "95.0" : 5325.842781,
+                "99.0" : 5325.842781,
+                "99.9" : 5325.842781,
+                "99.99" : 5325.842781,
+                "99.999" : 5325.842781,
+                "99.9999" : 5325.842781,
+                "100.0" : 5325.842781
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    5320.548929,
+                    5325.842781
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 0.009300064068217114,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.009204035200574253,
+                "50.0" : 0.009300064068217114,
+                "90.0" : 0.009396092935859976,
+                "95.0" : 0.009396092935859976,
+                "99.0" : 0.009396092935859976,
+                "99.9" : 0.009396092935859976,
+                "99.99" : 0.009396092935859976,
+                "99.999" : 0.009396092935859976,
+                "99.9999" : 0.009396092935859976,
+                "100.0" : 0.009396092935859976
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.009396092935859976,
+                    0.009204035200574253
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.16234917393326853,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.1619012855292975,
+                "50.0" : 0.16234917393326853,
+                "90.0" : 0.1627970623372396,
+                "95.0" : 0.1627970623372396,
+                "99.0" : 0.1627970623372396,
+                "99.9" : 0.1627970623372396,
+                "99.99" : 0.1627970623372396,
+                "99.999" : 0.1627970623372396,
+                "99.9999" : 0.1627970623372396,
+                "100.0" : 0.1627970623372396
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.1627970623372396,
+                    0.1619012855292975
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "0",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 0.3201568856871292,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.31941530842911875,
+                "50.0" : 0.3201568856871292,
+                "90.0" : 0.3208984629451396,
+                "95.0" : 0.3208984629451396,
+                "99.0" : 0.3208984629451396,
+                "99.9" : 0.3208984629451396,
+                "99.99" : 0.3208984629451396,
+                "99.999" : 0.3208984629451396,
+                "99.9999" : 0.3208984629451396,
+                "100.0" : 0.3208984629451396
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.31941530842911875,
+                    0.3208984629451396
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "10"
+        },
+        "primaryMetric" : {
+            "score" : 7.617576132575758,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 7.609824022727273,
+                "50.0" : 7.617576132575758,
+                "90.0" : 7.625328242424242,
+                "95.0" : 7.625328242424242,
+                "99.0" : 7.625328242424242,
+                "99.9" : 7.625328242424242,
+                "99.99" : 7.625328242424242,
+                "99.999" : 7.625328242424242,
+                "99.9999" : 7.625328242424242,
+                "100.0" : 7.625328242424242
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    7.625328242424242,
+                    7.609824022727273
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 635.182264,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 630.905394,
+                "50.0" : 635.182264,
+                "90.0" : 639.459134,
+                "95.0" : 639.459134,
+                "99.0" : 639.459134,
+                "99.9" : 639.459134,
+                "99.99" : 639.459134,
+                "99.999" : 639.459134,
+                "99.9999" : 639.459134,
+                "100.0" : 639.459134
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    639.459134,
+                    630.905394
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "loans.LoanStatisticsBenchmark.streamApi",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/jbr/bin/java",
+        "jvmArgs" : [
+            "-javaagent:/home/khostya/.local/share/JetBrains/Toolbox/apps/intellij-idea-community-edition/lib/idea_rt.jar=32815",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8",
+            "-Dawt.toolkit.name=XToolkit"
+        ],
+        "jdkVersion" : "21.0.7",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.7+9-b895.130",
+        "warmupIterations" : 1,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "delayMs" : "1",
+            "loanCount" : "2500"
+        },
+        "primaryMetric" : {
+            "score" : 1593.900856,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1584.305768,
+                "50.0" : 1593.900856,
+                "90.0" : 1603.495944,
+                "95.0" : 1603.495944,
+                "99.0" : 1603.495944,
+                "99.9" : 1603.495944,
+                "99.99" : 1603.495944,
+                "99.999" : 1603.495944,
+                "99.9999" : 1603.495944,
+                "100.0" : 1603.495944
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    1603.495944,
+                    1584.305768
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

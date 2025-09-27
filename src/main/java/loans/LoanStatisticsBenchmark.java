@@ -11,16 +11,16 @@ import java.util.concurrent.TimeUnit;
 
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
-@Warmup(iterations = 3, time = 1, timeUnit = TimeUnit.SECONDS)
-@Measurement(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
-@Fork(value = 2)
+@Warmup(iterations = 1, time = 1, timeUnit = TimeUnit.SECONDS)
+@Measurement(iterations = 2, time = 1, timeUnit = TimeUnit.SECONDS)
+@Fork(value = 1)
 @State(Scope.Benchmark)
 public class LoanStatisticsBenchmark {
 
-    @Param({"10", "1000", "10000", "100000", "1000000"})
+    @Param({"10", "1000", "2500"})
     public int loanCount;
 
-    @Param({"0", "5", "10", "15"})
+    @Param({"0", "1"})
     public long delayMs;
 
     private List<Loan> loans;
@@ -30,22 +30,23 @@ public class LoanStatisticsBenchmark {
         loans = LoanGenerator.generateLoans(loanCount);
     }
 
+    @Benchmark
     public LoanStatistics streamApi(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByParallelStreamAPI(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics loop(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics customCollector(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomParallelCollectorsAndCustomSpliterator(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans, delayMs);
         bh.consume(result);
         return result;
     }
