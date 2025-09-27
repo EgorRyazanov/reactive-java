@@ -4,7 +4,7 @@
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
     <option name="MAIN_CLASS_NAME" value="org.openjdk.jmh.Main" />
     <module name="loans" />
-    <option name="PROGRAM_PARAMETERS" value=".*LoanStatisticsBenchmark.* -rf json -rff build/jmh.json" />
+    <option name="PROGRAM_PARAMETERS" value=".*LoanStatisticsBenchmark.* -rf csv -rff build/jmh.csv" />
     <extension name="coverage">
       <pattern>
         <option name="PATTERN" value="loans.*" />
