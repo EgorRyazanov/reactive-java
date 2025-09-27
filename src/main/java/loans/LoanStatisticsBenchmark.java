@@ -20,7 +20,7 @@ public class LoanStatisticsBenchmark {
     @Param({"10", "1000", "10000", "100000", "1000000"})
     public int loanCount;
 
-    @Param({"0", "1", "2", "5"})
+    @Param({"0", "5", "10", "15"})
     public long delayMs;
 
     private List<Loan> loans;
@@ -30,23 +30,22 @@ public class LoanStatisticsBenchmark {
         loans = LoanGenerator.generateLoans(loanCount);
     }
 
-    @Benchmark
     public LoanStatistics stream_api(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics loop(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStatistic(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics custom_collector(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans, delayMs);
         bh.consume(result);
         return result;
     }
