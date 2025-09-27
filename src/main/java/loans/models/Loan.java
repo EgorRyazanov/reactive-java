@@ -40,7 +40,18 @@ public class Loan {
     }
 
     public long getId() { return id; }
-    public BigDecimal getAmount() { return amount; }
+    public BigDecimal getAmount(long millis) {
+        if (millis > 0) {
+            try {
+                Thread.sleep(millis);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Thread was interrupted", e);
+            }
+        }
+
+        return amount;
+    }
     public BigDecimal getRate() { return rate; }
     public String getLoanNumber() { return loanNumber; }
     public LocalDate getStartDate() { return startDate; }

@@ -20,22 +20,28 @@ public class Main {
         List<Loan> loans = LoanGenerator.generateLoans(loanCount);
 
         long startStream = System.nanoTime();
-        LoanStatistics streamStats = StatisticLoanManager.calculateStaticticByStreamAPI(loans);
+        LoanStatistics streamStats = StatisticLoanManager.calculateStaticticByStreamAPI(loans, 0);
         long endStream = System.nanoTime();
 
         long startLoop = System.nanoTime();
-        LoanStatistics loopStats = StatisticLoanManager.calculateStatistic(loans);
+        LoanStatistics loopStats = StatisticLoanManager.calculateStatistic(loans, 0);
         long endLoop = System.nanoTime();
 
         long startCollector = System.nanoTime();
-        LoanStatistics collectorStats = StatisticLoanManager.calculateStaticticByCustomCollectors(loans);
+        LoanStatistics collectorStats = StatisticLoanManager.calculateStaticticByCustomCollectors(loans, 0);
         long endCollector = System.nanoTime();
+
+        long startCollectorAndSpliterator = System.nanoTime();
+        StatisticLoanManager.calculateStaticticByCustomCollectorsAndCustomSpliterator(loans, 0);
+        long endCollectorAndSpliterator = System.nanoTime();
 
         double collectorMs = (endCollector - startCollector) / 1_000_000.0;
         double streamMs = (endStream - startStream) / 1_000_000.0;
         double loopMs   = (endLoop - startLoop) / 1_000_000.0;
+        double collectorsSpliteratorMs   = (endCollectorAndSpliterator - startCollectorAndSpliterator) / 1_000_000.0;
 
         System.out.printf("N = %,d%n", loanCount);
+        System.out.printf("  Spliterator  : %8.3f ms%n", collectorsSpliteratorMs);
         System.out.printf("  Custom collector: %8.3f ms%n", collectorMs);
         System.out.printf("  Stream API: %8.3f ms%n", streamMs);
         System.out.printf("  Loop  : %8.3f ms%n", loopMs);
