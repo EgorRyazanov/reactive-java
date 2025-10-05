@@ -12,7 +12,7 @@ public final class LoanBatchingSpliterator implements Spliterator<Loan> {
     private final int minBatch;
 
     public LoanBatchingSpliterator(List<Loan> list) {
-        this(list, 0, list.size(), 4_096);
+        this(list, 0, list.size(), 4096);
     }
     public LoanBatchingSpliterator(List<Loan> list, int index, int fence, int minBatch) {
         this.list = Objects.requireNonNull(list);
@@ -25,14 +25,13 @@ public final class LoanBatchingSpliterator implements Spliterator<Loan> {
     public Spliterator<Loan> trySplit() {
         int lo = index, hi = fence, remaining = hi - lo;
         if (remaining <= minBatch) return null;
-        int mid = lo + (remaining >>> 1);
+        int mid = lo + (remaining >> 1);
         index = mid;
         return new LoanBatchingSpliterator(list, lo, mid, minBatch);
     }
 
     @Override
     public boolean tryAdvance(Consumer<? super Loan> action) {
-        Objects.requireNonNull(action);
         if (index < fence) {
             action.accept(list.get(index++));
             return true;
@@ -42,7 +41,6 @@ public final class LoanBatchingSpliterator implements Spliterator<Loan> {
 
     @Override
     public void forEachRemaining(Consumer<? super Loan> action) {
-        Objects.requireNonNull(action);
         int i = index, f = fence;
         if (i < f) {
             index = f;
@@ -53,6 +51,6 @@ public final class LoanBatchingSpliterator implements Spliterator<Loan> {
     @Override public long estimateSize() { return fence - index; }
 
     @Override public int characteristics() {
-        return ORDERED | SIZED | SUBSIZED | NONNULL;
+        return SIZED | SUBSIZED | NONNULL;
     }
 }

@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 @State(Scope.Benchmark)
 public class LoanStatisticsBenchmark {
 
-    @Param({"10", "1000", "2500"})
+    @Param({"10", "2500", "50000", "250000"})
     public int loanCount;
 
     @Param({"0", "1"})
