@@ -20,6 +20,11 @@
             <version>1.37</version>
         </dependency>
         <dependency>
+            <groupId>io.reactivex.rxjava3</groupId>
+            <artifactId>rxjava</artifactId>
+            <version>3.1.8</version>
+        </dependency>
+        <dependency>
             <groupId>org.openjdk.jmh</groupId>
             <artifactId>jmh-generator-annprocess</artifactId>
             <version>1.37</version>
@@ -70,5 +75,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>

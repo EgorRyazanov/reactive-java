@@ -1,22 +1,30 @@
 package loans.services;
 
+import io.reactivex.rxjava3.core.Flowable;
+import io.reactivex.rxjava3.core.FlowableSubscriber;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import loans.models.Loan;
+import loans.models.LoanBatchingSpliterator;
 import loans.models.LoanStatistics;
 import loans.models.LoanStatus;
 import loans.models.Term;
-import loans.models.LoanBatchingSpliterator;
 
 import java.math.BigDecimal;
 import java.time.Period;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
+import org.reactivestreams.Subscription;
 
 public class StatisticLoanManager {
 
-    public static LoanStatistics calculateStaticticByStreamAPI(List<Loan> loans) {
+    public static LoanStatistics calculateStatisticByStreamAPI(List<Loan> loans) {
         Map<LoanStatus, Long> loansByStatus = loans.stream()
                 .collect(Collectors.groupingBy(
                         Loan::getStatus,
@@ -44,13 +52,34 @@ public class StatisticLoanManager {
         return new LoanStatistics(loansByStatus, amountByStatus, loansByTerm, amountByTerm);
     }
 
-    public static LoanStatistics calculateStaticticByCustomCollectors(List<Loan> loans) {
+    public static Single<LoanStatistics> calculateStatisticByObservable(List<Loan> loans, long delay, int chunkSize) {
+        Scheduler actualScheduler = Schedulers.computation();
+
+        return Observable.fromIterable(loans)
+                .buffer(chunkSize)
+                .flatMapSingle(chunk ->
+                        Observable.fromIterable(chunk)
+                                .reduce(new LoanStatisticsAccumulator(), (acc, loan) -> {
+                                    acc.accumulate(
+                                            loan.getStatus(),
+                                            categorizeLoanTerm(loan.getLoanTerm()),
+                                            loan.getAmount(delay)
+                                    );
+                                    return acc;
+                                })
+                                .subscribeOn(actualScheduler)
+                )
+                .reduce(new LoanStatisticsAccumulator(), LoanStatisticsAccumulator::combine)
+                .map(LoanStatisticsAccumulator::toStatistics);
+    }
+
+    public static LoanStatistics calculateStatisticByCustomCollectors(List<Loan> loans) {
         Collector<Loan, ?, LoanStatistics> loanStatisticsCollector = Collector.of(
                 () -> new Object() {
-                    Map<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
-                    Map<LoanStatus, BigDecimal> amountByStatus = new EnumMap<>(LoanStatus.class);
-                    Map<Term, Long> loansByTerm = new EnumMap<>(Term.class);
-                    Map<Term, BigDecimal> amountByTerm = new EnumMap<>(Term.class);
+                    final Map<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
+                    final Map<LoanStatus, BigDecimal> amountByStatus = new EnumMap<>(LoanStatus.class);
+                    final Map<Term, Long> loansByTerm = new EnumMap<>(Term.class);
+                    final Map<Term, BigDecimal> amountByTerm = new EnumMap<>(Term.class);
                 },
                 (acc, loan) -> {
                     LoanStatus status = loan.getStatus();
@@ -80,9 +109,9 @@ public class StatisticLoanManager {
         return loans.stream().collect(loanStatisticsCollector);
     }
 
-    public static LoanStatistics calculateStaticticByParallelStreamAPI(List<Loan> loans, long delay) {
+    public static LoanStatistics calculateStatisticByParallelStreamAPI(List<Loan> loans, long delay) {
         record StatusAggregator(Map<LoanStatus, Long> counts, Map<LoanStatus, BigDecimal> sums) {}
-        record TermAggregator(Map<Term,       Long> counts, Map<Term,       BigDecimal> sums) {}
+        record TermAggregator(Map<Term, Long> counts, Map<Term, BigDecimal> sums) {}
 
         return loans.parallelStream().collect(
                 Collectors.teeing(
@@ -128,7 +157,7 @@ public class StatisticLoanManager {
         );
     }
 
-    public static LoanStatistics calculateStaticticByCustomParallelCollectors(List<Loan> loans, long delay) {
+    public static LoanStatistics calculateStatisticByCustomParallelCollectors(List<Loan> loans, long delay) {
         Collector<Loan, ?, LoanStatistics> loanStatisticsCollector = Collector.of(
                 () -> new Object() {
                     final Map<LoanStatus, Long> loansByStatus = new ConcurrentHashMap<>();
@@ -165,7 +194,37 @@ public class StatisticLoanManager {
         return loans.parallelStream().collect(loanStatisticsCollector);
     }
 
-    public static LoanStatistics calculateStaticticByCustomParallelCollectorsAndCustomSpliterator(List<Loan> loans, long delay) {
+    public static LoanStatistics calculateStatisticByFlowableGeneration(List<Loan> loans, int batchSize) {
+        int chunkPrefetch = 64;
+
+        Flowable<LoanStatisticsAccumulator> loanFlowable = Flowable.fromIterable(loans)
+                .buffer(batchSize)
+                .parallel()
+                .runOn(Schedulers.computation())
+                .map(chunk -> {
+                    LoanStatisticsAccumulator acc = new LoanStatisticsAccumulator();
+                    for (Loan loan : chunk) {
+                        acc.accumulate(
+                                loan.getStatus(),
+                                categorizeLoanTerm(loan.getLoanTerm()),
+                                loan.getAmount(0)
+                        );
+                    }
+                    return acc;
+                })
+                .sequential()
+                .subscribeOn(Schedulers.computation())
+                .onBackpressureBuffer();
+
+        FlowableLoanStatisticsSubscriber subscriber = new FlowableLoanStatisticsSubscriber(chunkPrefetch);
+        loanFlowable
+                .observeOn(Schedulers.computation(), false, chunkPrefetch)
+                .subscribe(subscriber);
+
+        return subscriber.await();
+    }
+
+    public static LoanStatistics calculateStatisticByCustomParallelCollectorsAndCustomSpliterator(List<Loan> loans, long delay) {
         Collector<Loan, ?, LoanStatistics> loanStatisticsCollector = Collector.of(
                 () -> new Object() {
                     final EnumMap<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
@@ -234,6 +293,81 @@ public class StatisticLoanManager {
         }
 
         return new LoanStatistics(loansByStatus, amountByStatus, loansByTerm, amountByTerm);
+    }
+
+    private static final class FlowableLoanStatisticsSubscriber implements FlowableSubscriber<LoanStatisticsAccumulator> {
+        private final int chunksPerRequest;
+        private final LoanStatisticsAccumulator aggregate = new LoanStatisticsAccumulator();
+        private final CompletableFuture<LoanStatistics> completion = new CompletableFuture<>();
+        private Subscription subscription;
+        private int remaining;
+
+        private FlowableLoanStatisticsSubscriber(int chunksPerRequest) {
+            this.chunksPerRequest = chunksPerRequest;
+        }
+
+        @Override
+        public void onSubscribe(Subscription s) {
+            this.subscription = s;
+            this.remaining = chunksPerRequest;
+            s.request(chunksPerRequest);
+        }
+
+        @Override
+        public void onNext(LoanStatisticsAccumulator partial) {
+            aggregate.combine(partial);
+
+            if (--remaining == 0 && subscription != null) {
+                remaining = chunksPerRequest;
+                subscription.request(chunksPerRequest);
+            }
+        }
+
+        @Override
+        public void onError(Throwable t) {
+            completion.completeExceptionally(t);
+        }
+
+        @Override
+        public void onComplete() {
+            completion.complete(aggregate.toStatistics());
+        }
+
+        private LoanStatistics await() {
+            return completion.join();
+        }
+
+    }
+
+    private static final class LoanStatisticsAccumulator {
+        private final EnumMap<LoanStatus, Long> loansByStatus = new EnumMap<>(LoanStatus.class);
+        private final EnumMap<LoanStatus, BigDecimal> amountByStatus = new EnumMap<>(LoanStatus.class);
+        private final EnumMap<Term, Long> loansByTerm = new EnumMap<>(Term.class);
+        private final EnumMap<Term, BigDecimal> amountByTerm = new EnumMap<>(Term.class);
+
+        private void accumulate(LoanStatus status, Term term, BigDecimal amount) {
+            loansByStatus.merge(status, 1L, Long::sum);
+            amountByStatus.merge(status, amount, BigDecimal::add);
+            loansByTerm.merge(term, 1L, Long::sum);
+            amountByTerm.merge(term, amount, BigDecimal::add);
+        }
+
+        private LoanStatistics toStatistics() {
+            return new LoanStatistics(
+                    new EnumMap<>(loansByStatus),
+                    new EnumMap<>(amountByStatus),
+                    new EnumMap<>(loansByTerm),
+                    new EnumMap<>(amountByTerm)
+            );
+        }
+
+        private LoanStatisticsAccumulator combine(LoanStatisticsAccumulator other) {
+            other.loansByStatus.forEach((k, v) -> loansByStatus.merge(k, v, Long::sum));
+            other.amountByStatus.forEach((k, v) -> amountByStatus.merge(k, v, BigDecimal::add));
+            other.loansByTerm.forEach((k, v) -> loansByTerm.merge(k, v, Long::sum));
+            other.amountByTerm.forEach((k, v) -> amountByTerm.merge(k, v, BigDecimal::add));
+            return this;
+        }
     }
 
     private static Term categorizeLoanTerm(Period termPeriod) {

@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 @State(Scope.Benchmark)
 public class LoanStatisticsBenchmark {
 
-    @Param({"10", "2500", "50000", "250000"})
+    @Param({"5000", "50000"})
     public int loanCount;
 
     @Param({"0", "1"})
@@ -32,14 +32,14 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics streamApi(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByStreamAPI(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByStreamAPI(loans);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics parallelStreamApi(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByParallelStreamAPI(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByParallelStreamAPI(loans, delayMs);
         bh.consume(result);
         return result;
     }
@@ -53,21 +53,36 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics parallelCollectorsAndCustomSpliterator(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomParallelCollectorsAndCustomSpliterator(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomParallelCollectorsAndCustomSpliterator(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics parallelCustomParallelCollectors(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomParallelCollectors(loans, delayMs);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomParallelCollectors(loans, delayMs);
         bh.consume(result);
         return result;
     }
 
     @Benchmark
     public LoanStatistics customCollector(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStaticticByCustomCollectors(loans);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomCollectors(loans);
+        bh.consume(result);
+        return result;
+    }
+
+    @Benchmark
+    public LoanStatistics observable(Blackhole bh) {
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByObservable(loans, delayMs, 512).blockingGet();
+        bh.consume(result);
+        return result;
+    }
+
+
+    @Benchmark
+    public LoanStatistics flowable(Blackhole bh) {
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByFlowableGeneration(loans, 4096);
         bh.consume(result);
         return result;
     }
