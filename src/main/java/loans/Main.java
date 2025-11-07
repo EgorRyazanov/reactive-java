@@ -18,7 +18,10 @@ public class Main {
 
     private static void runCase(int loanCount) {
         System.gc();
+
+        long startGenerateLoans = System.nanoTime();
         List<Loan> loans = LoanGenerator.generateLoans(loanCount);
+        long endGenerateLoans = System.nanoTime();
 
         long startParallelStream = System.nanoTime();
         StatisticLoanManager.calculateStatisticByParallelStreamAPI(loans, 0);
@@ -45,7 +48,7 @@ public class Main {
         long endCollectorAndSpliterator = System.nanoTime();
 
         long startFlowable = System.nanoTime();
-        StatisticLoanManager.calculateStatisticByFlowableGeneration(loans, 4096);
+        StatisticLoanManager.calculateStatisticByFlowableGeneration(loanCount, 4096);
         long endFlowable = System.nanoTime();
 
         long startReactive = System.nanoTime();
@@ -53,6 +56,7 @@ public class Main {
                 .blockingGet();
         long endReactive = System.nanoTime();
 
+        double generateLoans = (endGenerateLoans - startGenerateLoans) / 1_000_000.0;
         double collectorMs = (endCollector - startCollector) / 1_000_000.0;
         double streamMs = (endStream - startStream) / 1_000_000.0;
         double streamParallelMs = (endParallelStream - startParallelStream) / 1_000_000.0;
@@ -63,14 +67,15 @@ public class Main {
         double flowableMs = (endFlowable - startFlowable) / 1_000_000.0;
 
         System.out.printf("N = %,d%n", loanCount);
-        System.out.printf("  Spliterator  : %8.3f ms%n", collectorsSpliteratorMs);
-        System.out.printf("  Custom collector: %8.3f ms%n", collectorMs);
-        System.out.printf("  Stream API: %8.3f ms%n", streamMs);
-        System.out.printf("  Parallel Custom collector: %8.3f ms%n", collectorParallelMs);
-        System.out.printf("  Parallel Stream API: %8.3f ms%n", streamParallelMs);
-        System.out.printf("  Loop  : %8.3f ms%n", loopMs);
-        System.out.printf("  Reactive Observable: %8.3f ms%n", reactiveMs);
+        System.out.printf("  Spliterator  : %8.3f ms%n", collectorsSpliteratorMs + generateLoans);
+        System.out.printf("  Custom collector: %8.3f ms%n", collectorMs + generateLoans);
+        System.out.printf("  Stream API: %8.3f ms%n", streamMs + generateLoans);
+        System.out.printf("  Parallel Custom collector: %8.3f ms%n", collectorParallelMs + generateLoans);
+        System.out.printf("  Parallel Stream API: %8.3f ms%n", streamParallelMs + generateLoans);
+        System.out.printf("  Loop  : %8.3f ms%n", loopMs  + generateLoans);
+        System.out.printf("  Reactive Observable: %8.3f ms%n", reactiveMs + generateLoans);
         System.out.printf("  Flowable generation: %8.3f ms%n", flowableMs);
+        System.out.printf("     Loans generation: %8.3f ms%n", generateLoans);
 
         if (!loopStats.equals(streamStats)) {
             System.out.println("LoopStats Equals Stream Stats: false");

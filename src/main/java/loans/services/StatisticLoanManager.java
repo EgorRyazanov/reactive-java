@@ -6,6 +6,7 @@ import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Scheduler;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import loans.generators.LoanGenerator;
 import loans.models.Loan;
 import loans.models.LoanBatchingSpliterator;
 import loans.models.LoanStatistics;
@@ -194,16 +195,19 @@ public class StatisticLoanManager {
         return loans.parallelStream().collect(loanStatisticsCollector);
     }
 
-    public static LoanStatistics calculateStatisticByFlowableGeneration(List<Loan> loans, int batchSize) {
+    public static LoanStatistics calculateStatisticByFlowableGeneration(int totalLoans, int batchSize) {
         int chunkPrefetch = 64;
+        int numberOfChunks = (totalLoans + batchSize - 1) / batchSize;
 
-        Flowable<LoanStatisticsAccumulator> loanFlowable = Flowable.fromIterable(loans)
-                .buffer(batchSize)
+        Flowable<LoanStatisticsAccumulator> loanFlowable = Flowable.range(0, numberOfChunks)
                 .parallel()
                 .runOn(Schedulers.computation())
-                .map(chunk -> {
+                .map(chunkIndex -> {
+                    int loansInThisChunk = Math.min(batchSize, totalLoans - chunkIndex * batchSize);
+                    List<Loan> chunkLoans = LoanGenerator.generateLoans(loansInThisChunk);
+
                     LoanStatisticsAccumulator acc = new LoanStatisticsAccumulator();
-                    for (Loan loan : chunk) {
+                    for (Loan loan : chunkLoans) {
                         acc.accumulate(
                                 loan.getStatus(),
                                 categorizeLoanTerm(loan.getLoanTerm()),

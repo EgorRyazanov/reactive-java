@@ -23,15 +23,9 @@ public class LoanStatisticsBenchmark {
     @Param({"0", "1"})
     public long delayMs;
 
-    private List<Loan> loans;
-
-    @Setup(Level.Trial)
-    public void setup() {
-        loans = LoanGenerator.generateLoans(loanCount);
-    }
-
     @Benchmark
     public LoanStatistics streamApi(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByStreamAPI(loans);
         bh.consume(result);
         return result;
@@ -39,6 +33,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics parallelStreamApi(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByParallelStreamAPI(loans, delayMs);
         bh.consume(result);
         return result;
@@ -46,6 +41,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics loop(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatistic(loans);
         bh.consume(result);
         return result;
@@ -53,6 +49,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics parallelCollectorsAndCustomSpliterator(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomParallelCollectorsAndCustomSpliterator(loans, delayMs);
         bh.consume(result);
         return result;
@@ -60,6 +57,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics parallelCustomParallelCollectors(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomParallelCollectors(loans, delayMs);
         bh.consume(result);
         return result;
@@ -67,6 +65,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics customCollector(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByCustomCollectors(loans);
         bh.consume(result);
         return result;
@@ -74,6 +73,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics observable(Blackhole bh) {
+        List<Loan> loans = LoanGenerator.generateLoans(loanCount);
         LoanStatistics result = StatisticLoanManager.calculateStatisticByObservable(loans, delayMs, 512).blockingGet();
         bh.consume(result);
         return result;
@@ -82,7 +82,7 @@ public class LoanStatisticsBenchmark {
 
     @Benchmark
     public LoanStatistics flowable(Blackhole bh) {
-        LoanStatistics result = StatisticLoanManager.calculateStatisticByFlowableGeneration(loans, 4096);
+        LoanStatistics result = StatisticLoanManager.calculateStatisticByFlowableGeneration(loanCount, 4096);
         bh.consume(result);
         return result;
     }
