@@ -46,7 +46,7 @@ public class LoanGenerator {
         }
 
         List<PaymentInfo> paymentSchedule = new ArrayList<>();
-        if (status != LoanStatus.REJECTED && status != LoanStatus.PENDING) {
+        if (status != LoanStatus.REJECTED && status != LoanStatus.SUBMITTED) {
             paymentSchedule = PaymentInfoGenerator.generatePaymentInfo(
                     amount, rate, startDate, termMonths
             );

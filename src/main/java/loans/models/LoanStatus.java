@@ -1,9 +1,9 @@
 package loans.models;
 
 public enum LoanStatus {
-    PENDING,
+    SUBMITTED,
     APPROVED,
     REJECTED,
-    ACTIVE,
+    PROCESSING,
     PAID_OFF,
 }

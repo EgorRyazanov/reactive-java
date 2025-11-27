@@ -24,7 +24,7 @@ public class DataGenerationService {
                 .map(loan -> loan.getAmount(0))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         BigDecimal overpaymentEstimate = loans.stream()
-                .filter(loan -> loan.getStatus() == LoanStatus.APPROVED || loan.getStatus() == LoanStatus.ACTIVE)
+                .filter(loan -> loan.getStatus() == LoanStatus.APPROVED || loan.getStatus() == LoanStatus.PROCESSING)
                 .map(loan -> paymentPlanService.calculatePlan(loan.getAmount(0), loan.getRate(), 24).overpayment())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         return new GenerationSummary(loans.size(), approved, totalAmount, overpaymentEstimate);

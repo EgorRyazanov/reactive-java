@@ -1,7 +1,6 @@
 package loans.services;
 
 import loans.api.dto.StatusEvent;
-import loans.api.dto.StatusEvent;
 import loans.models.ApplicationStatus;
 import loans.models.LoanStatistics;
 import loans.models.LoanStatus;
@@ -45,10 +44,10 @@ public class StatsService {
         Term term = Term.values()[(int) (tick % Term.values().length)];
         LoanStatus status = LoanStatus.values()[(int) (tick % LoanStatus.values().length)];
         ApplicationStatus applicationStatus = switch (status) {
-            case PENDING -> ApplicationStatus.SUBMITTED;
+            case SUBMITTED -> ApplicationStatus.SUBMITTED;
             case APPROVED -> ApplicationStatus.APPROVED;
             case REJECTED -> ApplicationStatus.REJECTED;
-            case ACTIVE, PAID_OFF -> ApplicationStatus.PROCESSING;
+            case PROCESSING, PAID_OFF -> ApplicationStatus.PROCESSING;
         };
         return new StatusEvent("baseline-" + tick, applicationStatus, Instant.now(), amount, term);
     }
@@ -171,8 +170,8 @@ public class StatsService {
 
     private static LoanStatus mapStatus(ApplicationStatus status) {
         return switch (status) {
-            case SUBMITTED -> LoanStatus.PENDING;
-            case PROCESSING -> LoanStatus.ACTIVE;
+            case SUBMITTED -> LoanStatus.SUBMITTED;
+            case PROCESSING -> LoanStatus.PROCESSING;
             case APPROVED -> LoanStatus.APPROVED;
             case REJECTED -> LoanStatus.REJECTED;
         };
